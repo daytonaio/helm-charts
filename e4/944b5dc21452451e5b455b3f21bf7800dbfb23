@@ -1,0 +1,27 @@
+charts/daytona-region/tests/runner-start-timeout_test.yaml
+  s_1597ec504b9637::t_f2a55137398d54 1-113
+charts/daytona-region/values.yaml
+  s_1597ec504b9637::t_f2a55137398d54 549-553
+charts/daytona-region/README.md
+  s_1597ec504b9637::t_f2a55137398d54 706-754
+charts/daytona-region/templates/runner-configmap.yaml
+  s_1597ec504b9637::t_f2a55137398d54 23
+charts/daytona-region/tests/baselines/rendered-baseline.yaml
+  s_1597ec504b9637::t_f2a55137398d54 9,24,39,54,69,95,115,134,150,167,185,208,233,256,282,308,334,1197,1272,1391,1455,1502,1521,1545,1568,1595,1644
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4944b5dc21452451e5b455b3f21bf7800dbfb23",
+  "prompts": {},
+  "sessions": {
+    "s_1597ec504b9637": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cbed0296-2c2f-4550-84f8-854541345397",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Borna Skukan <bskukan@daytona.io>"
+    }
+  }
+}
