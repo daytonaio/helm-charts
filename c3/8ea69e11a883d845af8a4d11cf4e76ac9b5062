@@ -1,0 +1,27 @@
+charts/daytona-region/tests/baselines/rendered-baseline.yaml
+  s_b2c759fe0df675::t_b8adae6d3bc3d2 1648-1649,1654-1658,1761-1763,1769-1774,1783,1796,1798
+charts/daytona-region/tests/region-registration-hook_test.yaml
+  s_b2c759fe0df675::t_1806fef52e9bf7 30-55
+charts/daytona-region/templates/region-registration-hook.yaml
+  s_b2c759fe0df675::t_8ed5fe07f792b4 38-39
+  s_b2c759fe0df675::t_80a39e3fab694f 44-48
+  s_b2c759fe0df675::t_b465c061437a0e 182,184
+  s_b2c759fe0df675::t_73b222052101aa 169
+  s_b2c759fe0df675::t_9d7ad79732ae0b 147-149,155-160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c38ea69e11a883d845af8a4d11cf4e76ac9b5062",
+  "prompts": {},
+  "sessions": {
+    "s_b2c759fe0df675": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c4be34de-29ce-4436-8998-8908f1df201e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Borna Skukan <bskukan@daytona.io>"
+    }
+  }
+}
