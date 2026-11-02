@@ -1,0 +1,29 @@
+charts/daytona-region/README.md
+  s_b2c759fe0df675::t_08056d69ae9d68 160-161
+  s_b2c759fe0df675::t_c0be33a48bddc8 416-418
+  s_b2c759fe0df675::t_2f8898dfe8de10 396-398,400-403
+charts/daytona-region/values.yaml
+  s_b2c759fe0df675::t_54810b6e0a1333 115-116,119-121
+docs/upgrades.md
+  s_b2c759fe0df675::t_212ef53f08dff0 59-62,64-68
+charts/daytona-region/templates/_proxy.tpl
+  s_b2c759fe0df675::t_4b894c3334dd20 38-40,42-43,45-48
+charts/daytona-region/tests/proxy-preview-auth_test.yaml
+  s_b2c759fe0df675::t_1806fef52e9bf7 13,20,24,36,47,51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1fb63716272ed690d0666cf349e384008c8b4677",
+  "prompts": {},
+  "sessions": {
+    "s_b2c759fe0df675": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c4be34de-29ce-4436-8998-8908f1df201e",
+        "model": "unknown"
+      },
+      "human_author": null
+    }
+  }
+}
