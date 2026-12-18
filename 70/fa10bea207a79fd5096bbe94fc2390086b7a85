@@ -1,0 +1,25 @@
+charts/daytona-region/Chart.yaml
+  s_ce4673a9114bc3::t_82da1ded041607 5-6
+charts/daytona-region/README.md
+  s_ce4673a9114bc3::t_269e8e44f55d48 170,457
+charts/daytona-region/tests/baselines/rendered-baseline.yaml
+  s_ce4673a9114bc3::t_559f5a03392a34 9,12,24,27,39,42,54,57,69,72,95,98,115,118,155,158,172,175,190,193,213,216,238,241,261,264,287,290,313,316,339,342,999,1202,1205,1234,1277,1280,1311,1361,1396,1399,1428,1460,1463,1507,1510,1526,1529,1550,1553,1573,1576,1600,1603,1649,1652
+docs/upgrades.md
+  s_ce4673a9114bc3::t_af1da898aba173 14-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "70fa10bea207a79fd5096bbe94fc2390086b7a85",
+  "prompts": {},
+  "sessions": {
+    "s_ce4673a9114bc3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b782e0cf-d8d8-483c-abdd-bd45b740f03a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Borna Skukan <bskukan@daytona.io>"
+    }
+  }
+}
