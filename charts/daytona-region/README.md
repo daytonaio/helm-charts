@@ -446,6 +446,24 @@ After the key swap, register the gateway address with Daytona Cloud (`PATCH /reg
 
 With `services.runnermanager.enabled: true` (the default), the **runner-manager owns the runner pods**: it spawns them on demand, registers them with Daytona Cloud, and recycles them. The runner DaemonSet then runs **sidecars only** (`docker-installer`, `daytona-binary-installer`) to prepare each sandbox node.
 
+#### Runner API key self-rotation
+
+Runner `v0.243.0` and newer can replace their own API key on an interval. It is off by default:
+
+```yaml
+services:
+  runner:
+    image:
+      tag: v0.244.0   # any tag >= v0.243.0; not needed once the chart default is new enough
+    tokenRotation:
+      interval: 12h
+```
+
+The chart writes `DAYTONA_RUNNER_TOKEN_ROTATION_INTERVAL` and `DAYTONA_RUNNER_STATE_DIR` into the runner ConfigMap, so it reaches runner-manager pods (which cannot take `services.runner.extraEnv`). Runner pods read the ConfigMap at start: after changing the interval, replace the runner pods for it to apply.
+
+The rotated key exists only in the state directory. The chart keeps it on the node, in `/etc/daytona/ssh/daytona-runner-state` for runner-manager pods (seen as `/root/.ssh/daytona-runner-state` in the pod) and in `/var/lib/daytona/runner-state` with `mainContainer`, so a container restart or a node reboot keeps it. The runner's own default, `/var/lib/daytona-runner`, is inside the container filesystem in runner-manager pods and would be lost on a restart. A runner pod that is deleted gets a new registration and a new key from the runner-manager, and the runner discards a state file left on the node by an earlier runner.
+
+
 Leave `services.runner.mainContainer.enabled: false` in this topology. A static main-container runner is never registered with Daytona Cloud (the manager only registers pods it created) and competes with the manager's pods for hostPorts 3000/2220 — the visible symptom is a DaemonSet pod stuck `Pending` with `didn't have free ports`. `mainContainer: true` exists for environments that run the runner process statically without the manager.
 
 ## URL Derivation

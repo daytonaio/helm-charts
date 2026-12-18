@@ -233,3 +233,27 @@ Used as API_TOKEN for runner-manager. Defaults to registration hook secret or re
 {{- define "daytona.runnermanagerDaytonaApiSecretKey" -}}
 {{- .Values.services.runnermanager.apiTokenSecret.key | default .Values.registration.secretKeys.apiKey | default "daytona-api-key" -}}
 {{- end -}}
+
+{{/*
+Directory where the runner keeps its API key rotation state. It has to be on
+the node, not in the container filesystem: a container restart with the state
+gone leaves the runner with only the key from its environment, which the API
+stops accepting once a rotation has replaced it.
+
+- runner-manager pods: the manager builds the pod with a fixed set of hostPath
+  mounts. /root/.ssh (node: /etc/daytona/ssh) is the writable one that already
+  holds the runner's SSH private key, so the state goes in a subdirectory of it.
+- mainContainer: /var/lib/daytona is the hostPath mount (hostPaths.varLibDaytona).
+
+A state file left by an earlier runner on the same node is discarded by the
+runner: it records the environment key it was derived from.
+*/}}
+{{- define "daytona.runnerStateDir" -}}
+{{- if .Values.services.runner.tokenRotation.stateDir -}}
+{{- .Values.services.runner.tokenRotation.stateDir -}}
+{{- else if .Values.services.runner.mainContainer.enabled -}}
+/var/lib/daytona/runner-state
+{{- else -}}
+/root/.ssh/daytona-runner-state
+{{- end -}}
+{{- end }}

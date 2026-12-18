@@ -1,0 +1,43 @@
+suite: runner API key self-rotation
+templates:
+  - runner-configmap.yaml
+values:
+  - fixtures/baseline.values.yaml
+release:
+  name: test-release
+  namespace: test-ns
+tests:
+  - it: leaves rotation off by default and keeps the state on the node for runner-manager pods
+    asserts:
+      - notExists:
+          path: data.DAYTONA_RUNNER_TOKEN_ROTATION_INTERVAL
+      - equal:
+          path: data.DAYTONA_RUNNER_STATE_DIR
+          value: /root/.ssh/daytona-runner-state
+
+  - it: renders the interval when set
+    set:
+      services.runner.tokenRotation.interval: 12h
+    asserts:
+      - equal:
+          path: data.DAYTONA_RUNNER_TOKEN_ROTATION_INTERVAL
+          value: 12h
+      - equal:
+          path: data.DAYTONA_RUNNER_STATE_DIR
+          value: /root/.ssh/daytona-runner-state
+
+  - it: uses the var-lib-daytona hostPath mount with mainContainer
+    set:
+      services.runner.mainContainer.enabled: true
+    asserts:
+      - equal:
+          path: data.DAYTONA_RUNNER_STATE_DIR
+          value: /var/lib/daytona/runner-state
+
+  - it: lets the operator choose the state directory
+    set:
+      services.runner.tokenRotation.stateDir: /custom/state
+    asserts:
+      - equal:
+          path: data.DAYTONA_RUNNER_STATE_DIR
+          value: /custom/state
