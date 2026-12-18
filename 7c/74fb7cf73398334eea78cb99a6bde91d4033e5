@@ -1,0 +1,31 @@
+charts/daytona-region/tests/baselines/rendered-baseline.yaml
+  s_ce4673a9114bc3::t_b19e813a7eec77 9,24,39,54,69,95,115,135-139,155,172,190,213,238,261,287,313,339,1202,1277,1396,1460,1507,1526,1550,1573,1600,1649
+charts/daytona-region/Chart.yaml
+  s_ce4673a9114bc3::t_8cd9242e9c2285 5
+charts/daytona-region/README.md
+  s_ce4673a9114bc3::t_04c61514f9acfa 449-466
+charts/daytona-region/templates/_helpers.tpl
+  s_ce4673a9114bc3::t_ddbd01c7baea46 236-259
+charts/daytona-region/templates/runner-configmap.yaml
+  s_ce4673a9114bc3::t_324d4021fb4aca 24-31
+charts/daytona-region/tests/runner-token-rotation_test.yaml
+  s_ce4673a9114bc3::t_83429f0008d7f3 1-43
+charts/daytona-region/values.yaml
+  s_ce4673a9114bc3::t_189b40f9e57a4b 497-508
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7c74fb7cf73398334eea78cb99a6bde91d4033e5",
+  "prompts": {},
+  "sessions": {
+    "s_ce4673a9114bc3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b782e0cf-d8d8-483c-abdd-bd45b740f03a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Borna Skukan <bskukan@daytona.io>"
+    }
+  }
+}
