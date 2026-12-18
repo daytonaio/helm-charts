@@ -494,6 +494,18 @@ services:
     # daemon.json ConfigMap mount. This is the canonical K8s-native BYOC path.
     mainContainer:
       enabled: false
+    # tokenRotation: the runner replaces its own API key on this interval
+    # (DAYTONA_RUNNER_TOKEN_ROTATION_INTERVAL). Needs runner v0.243.0 or newer.
+    #   interval — Go duration such as "12h". Empty leaves rotation off.
+    #   stateDir — where the rotated key is kept. Empty picks a directory that is
+    #              on the node for the mode in use: /root/.ssh/daytona-runner-state
+    #              for runner-manager pods (node path /etc/daytona/ssh/...), or
+    #              /var/lib/daytona/runner-state with mainContainer. Set it only
+    #              to another path that survives a container restart; a rotated
+    #              key that is lost means re-keying the runner by hand.
+    tokenRotation:
+      interval: ""
+      stateDir: ""
     # ports exposed by the runner main container (and also opened as hostPort on the node).
     ports:
       api: 3000

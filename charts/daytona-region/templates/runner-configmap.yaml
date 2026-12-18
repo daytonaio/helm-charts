@@ -21,6 +21,14 @@ data:
   DAEMON_START_TIMEOUT_SEC: {{ .Values.services.runner.env.DAEMON_START_TIMEOUT_SEC | default "30" | quote }}
   SANDBOX_START_TIMEOUT_SEC: {{ .Values.services.runner.env.SANDBOX_START_TIMEOUT_SEC | default "60" | quote }}
   SYSBOX_START_TIMEOUT_SEC: {{ .Values.services.runner.env.SYSBOX_START_TIMEOUT_SEC | default "120" | quote }}
+  # API key self-rotation (runner v0.243.0+). The state directory is always
+  # set, also with rotation off: once a runner has rotated, the key in the
+  # state file is the only one the API accepts, so the runner must keep
+  # finding it after the interval is removed again.
+  DAYTONA_RUNNER_STATE_DIR: {{ include "daytona.runnerStateDir" . | quote }}
+  {{- with .Values.services.runner.tokenRotation.interval }}
+  DAYTONA_RUNNER_TOKEN_ROTATION_INTERVAL: {{ . | quote }}
+  {{- end }}
   # Note: DAYTONA_API_URL, SERVER_URL, API_TOKEN, AWS_*, and SSH_PUBLIC_KEY
   # are stored in the companion Secret <fullname>-runner-secrets and injected
   # into runner pods via envFrom by the runner-manager.
