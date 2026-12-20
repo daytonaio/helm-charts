@@ -1,0 +1,63 @@
+suite: runner image overrides
+templates:
+  - runner-manager-deployment.yaml
+  - runner-daemonset.yaml
+  - runner-volume-preflight-job.yaml
+values:
+  - fixtures/baseline.values.yaml
+release:
+  name: test-release
+  namespace: test-ns
+tests:
+  - it: uses the global registry and custom runner repository and tag for managed runners and the binary installer
+    set:
+      global.imageRegistry: registry.example.com
+      services.runner.image.registry: runner-registry.example.com
+      services.runner.image.repository: platform/custom-runner
+      services.runner.image.tag: custom-build
+    asserts:
+      - equal:
+          path: 'spec.template.spec.containers[?(@.name=="runnermanager")].env[?(@.name=="RUNNER_POD_IMAGE")].value'
+          value: registry.example.com/platform/custom-runner:custom-build
+        template: runner-manager-deployment.yaml
+      - equal:
+          path: 'spec.template.spec.containers[?(@.name=="daytona-binary-installer")].image'
+          value: registry.example.com/platform/custom-runner:custom-build
+        template: runner-daemonset.yaml
+
+  - it: limits a full managed runner image override to manager-created pods without changing the binary installer
+    set:
+      global.imageRegistry: registry.example.com
+      services.runner.image.registry: runner-registry.example.com
+      services.runner.image.repository: platform/custom-runner
+      services.runner.image.tag: custom-build
+      services.runnermanager.env.RUNNER_POD_IMAGE: managed.example.com/platform/runner:managed-build
+    asserts:
+      - equal:
+          path: 'spec.template.spec.containers[?(@.name=="runnermanager")].env[?(@.name=="RUNNER_POD_IMAGE")].value'
+          value: managed.example.com/platform/runner:managed-build
+        template: runner-manager-deployment.yaml
+      - equal:
+          path: 'spec.template.spec.containers[?(@.name=="daytona-binary-installer")].image'
+          value: registry.example.com/platform/custom-runner:custom-build
+        template: runner-daemonset.yaml
+
+  - it: checks the same custom image that the static runner uses when the manager is disabled
+    set:
+      global.imageRegistry: registry.example.com
+      services.runner.image.registry: runner-registry.example.com
+      services.runner.image.repository: platform/custom-runner
+      services.runner.image.tag: with-mount-tools
+      services.runnermanager.enabled: false
+      services.runner.mainContainer.enabled: true
+      services.runner.volumes.backend: s3
+      services.runner.volumes.preflight.enabled: true
+    asserts:
+      - equal:
+          path: 'spec.template.spec.containers[?(@.name=="runner")].image'
+          value: registry.example.com/platform/custom-runner:with-mount-tools
+        template: runner-daemonset.yaml
+      - equal:
+          path: 'spec.template.spec.containers[?(@.name=="preflight")].image'
+          value: registry.example.com/platform/custom-runner:with-mount-tools
+        template: runner-volume-preflight-job.yaml

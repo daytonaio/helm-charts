@@ -480,8 +480,8 @@ services:
     image:
       registry: docker.io
       repository: daytonaio/daytona-runner
-      # Also the default RUNNER_POD_IMAGE the runner-manager spawns.
-      # Empty falls back to the chart appVersion.
+      # Empty uses the runner version in docs/upgrades.md, not appVersion.
+      # RUNNER_POD_IMAGE overrides this image for manager-created pods only.
       tag: ""
       pullPolicy: IfNotPresent
     # mainContainer: opt-in K8s-native runner container that runs `daytona-runner` as a

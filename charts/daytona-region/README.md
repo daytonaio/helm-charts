@@ -167,8 +167,8 @@ bypasses Daytona's analytics API/dashboard for this sandbox telemetry.
 1. **Check the deployed runtime before enabling a custom endpoint.** The API,
    runner, and bundled daemon must include the custom endpoint credential isolation
    fix, released in Daytona v0.209.0. Older runners can send the sandbox access token
-   to a custom collector. The chart default (`appVersion` v0.233.1) includes the
-   fix; an overridden `services.runner.image.tag` must be v0.209.0 or newer.
+   to a custom collector. The [default runner](../../docs/upgrades.md) includes
+   the fix; an overridden `services.runner.image.tag` must be v0.209.0 or newer.
    Either way, finish the runtime rollout **before** enabling endpoint management
    in a separate Helm upgrade. Keep the bundled daemon in sync via
    `services.runner.daemonInstaller`; if runners or daemon binaries are managed

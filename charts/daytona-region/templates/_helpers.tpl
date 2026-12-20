@@ -109,6 +109,16 @@ Get image registry (use global if set, otherwise service-specific)
 {{- end }}
 
 {{/*
+Keep the runner independent of the other component images. Existing releases
+may retain an empty tag on upgrade, so resolve the default here.
+*/}}
+{{- define "daytona.runnerImage" -}}
+{{- $image := .Values.services.runner.image -}}
+{{- $registry := include "daytona.imageRegistry" (dict "Values" .Values "serviceRegistry" $image.registry) -}}
+{{- printf "%s/%s:%s" $registry $image.repository (default "v0.244.0" $image.tag) -}}
+{{- end -}}
+
+{{/*
 Renders a value that contains template perhaps with scope if the scope is present.
 Usage:
 {{ include "daytona.tplvalues.render" ( dict "value" .Values.path.to.the.Value "context" $ ) }}
